@@ -232,7 +232,7 @@ summary{cursor:pointer;color:var(--teal);font-weight:500;min-height:32px;display
       ${tags.length ? `<div class="tags">${tags.map(t => `<span class="tag t${t.v}">${esc(t.l)}</span>`).join("")}</div>` : ""}
       ${life(x.geo)}
       ${near(x)}
-      ${x.bld && SIGNUP_URL ? `<a class="rpt" href="${esc(SIGNUP_URL)}" target="_blank" rel="noopener">預約這件的投標前體檢報告</a><span class="rptn">尚未上線，先登記，上線時通知你 · <a href="report-sample.html">看樣品</a></span>` : ""}
+      ${x.bld && SIGNUP_URL ? `<a class="rpt" href="${esc(SIGNUP_URL + "?usp=pp_url&entry.628543095=" + encodeURIComponent(x.case + (x.lot ? " 標別" + x.lot : "")))}" target="_blank" rel="noopener">預約這件的投標前體檢報告</a><span class="rptn">尚未上線，先登記，上線時通知你 · <a href="report-sample.html">看樣品</a></span>` : ""}
       <details><summary>看風險證據與公告</summary>${ev}
         <div class="meta">投標日 ${esc(x.bid || "—")} · 保證金 ${wan(x.dep)} · ${esc(x.case)}${x.lot ? " 標別" + esc(x.lot) : ""}${link}</div>
       </details>
